@@ -8,7 +8,9 @@
     'transport-model':'transport.js','transport-start':'transport.js','transport-optimize':'transport.js',
     'goal-programming':'goal-programming.js',
     'integer-bnb':'integer-search.js','integer-models':'integer-models.js',
-    'integer-tsp':'integer-tsp.js','integer-logic':'integer-models.js'
+    'integer-tsp':'integer-tsp.js','integer-logic':'integer-models.js',
+    'dp-path':'dynamic-programming.js','dp-knapsack':'dynamic-programming.js','dp-planning':'dynamic-programming.js',
+    'network-mst':'network.js','network-dijkstra':'network.js','network-floyd':'network.js'
   };
   const id = new URLSearchParams(location.search).get('demo') || 'duality';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -79,7 +81,7 @@
     $('next').addEventListener('click',()=>{pause();render(Math.min(frames().length-1,index+1),true);});
     $('reset').addEventListener('click',()=>loadVariant(variant));$('speed').addEventListener('change',schedule);
     document.querySelectorAll('button[data-view]').forEach(b=>b.addEventListener('click',()=>{document.documentElement.dataset.view=b.dataset.view;document.querySelectorAll('button[data-view]').forEach(tab=>tab.setAttribute('aria-pressed',String(tab===b)));}));
-    document.addEventListener('keydown',event=>{if(event.target.closest('button,select,a,input,textarea')||event.ctrlKey||event.altKey||event.metaKey)return;if(event.code==='Space'){event.preventDefault();toggle();}if(event.code==='ArrowRight'){event.preventDefault();pause();render(Math.min(frames().length-1,index+1),true);}if(event.code==='ArrowLeft'){event.preventDefault();pause();render(Math.max(0,index-1),true);}});
+    document.addEventListener('keydown',event=>{if(event.target.closest('button,select,a,input,textarea,[role=region]')||event.ctrlKey||event.altKey||event.metaKey)return;if(event.code==='Space'){event.preventDefault();toggle();}if(event.code==='ArrowRight'){event.preventDefault();pause();render(Math.min(frames().length-1,index+1),true);}if(event.code==='ArrowLeft'){event.preventDefault();pause();render(Math.max(0,index-1),true);}});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
     loadVariant(0);document.documentElement.dataset.ready='true';
   }
